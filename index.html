@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<style>
+
+*{
+  box-sizing: border-box;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#f2f2f2;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+  width:320px;
+  padding:20px;
+  border-radius:10px;
+  background:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.op-div input{
+  width:100%;
+  padding:10px;
+  font-size:18px;
+  text-align:right;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.input-div{
+  display:flex;
+  gap:10px;
+}
+
+.input-div input{
+  width:100%;
+  padding:10px;
+  font-size:16px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+.button-div{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.button-div button{
+  padding:10px;
+  font-size:15px;
+  border:none;
+  border-radius:6px;
+  background:#4CAF50;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.button-div button:hover{
+  background:#3e8e41;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="op-div">
+<input type="text" readonly id="op-disp" placeholder="Result">
+</div>
+
+<div class="input-div">
+<input type="number" id="ip1" placeholder="Enter number">
+<input type="number" id="ip2" placeholder="Enter number">
+</div>
+
+<div class="button-div">
+<button onclick="calculate('add')">Addition</button>
+<button onclick="calculate('sub')">Subtraction</button>
+<button onclick="calculate('mul')">Multiplication</button>
+<button onclick="calculate('div')">Division</button>
+</div>
+
+</div>
+
+<script>
+
+function calculate(operation){
+
+let n1 = Number(document.getElementById("ip1").value);
+let n2 = Number(document.getElementById("ip2").value);
+
+let result;
+
+switch(operation){
+
+case "add":
+result = n1 + n2;
+break;
+
+case "sub":
+result = n1 - n2;
+break;
+
+case "mul":
+result = n1 * n2;
+break;
+
+case "div":
+result = n1 / n2;
+break;
+
+default:
+result = "Invalid";
+}
+
+document.getElementById("op-disp").value = result;
+
+}
+
+</script>
+
+</body>
+</html>
